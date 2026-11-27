@@ -113,10 +113,11 @@ Standard practice is drawn from book and magazine publishing (*The Chicago Manua
    - **The event log** (`Fact Check/events/`) is written by the tools on behalf of whichever role acts.
    - **`tools/card-log.py`**, run by the Editor, appends Claims rows, one ledger section per card and `source.read` events, and changes nothing already there.
 3. **Work moves through `Handoffs/`.** The author never relays prompts or reports between chats.
-4. **One task per session.** A session ends when its task ends, before it is long enough to be compressed. A long source read goes to a reading agent that logs what it read.
-5. **Say what you are working on.** The first line of each role's hand-off file reads `WORKING: <chapter or task> — <time>`, or `WORKING: nothing`.
+4. **One task at a time; a chat retires at its first compression** (Standing Rules §2.7). A chat with no work stays on call in the same chat; at its first compression it finishes the card in hand and starts its own successor by one start card (`tools/handoff.py <Role>`, §2.8). A long source read goes to a reading agent that logs what it read.
+5. **Say what you are working on.** The first line of each role's hand-off file reads `WORKING: <chapter or task> — <time>`, or `WORKING: nothing`. A chat's first reply is its five-line start recap (§2.9).
 6. **After any compaction**, re-read Standing Rules, the role's `Methodology/Rules — <Role>.md` and the role's hand-off file before the next action.
 7. **A finding is written down in the turn it is found**, in the file this table assigns.
+8. **Name each chat `<prefix><Role> #<n>`** (`book.toml` `[chats]`, "Book - Editor #1" for the first Editor). The respawn tools learn a chat's role from its title. A new role chat starts from `python3 tools/role_brief.py <Role> --start-message` in place of the **Open with** lines above, which stay as the short form. `tools/role-wake.json` says how each role wakes; an Inbox item for a role that wakes by message goes with a message the same turn (`tools/inbox_post.py`). `tools/role-ownership.json` is this table's "writes ONLY to" column in a form a script reads: keep the two in step.
 
 ## Scheduled tasks
 

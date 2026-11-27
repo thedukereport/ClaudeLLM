@@ -8,6 +8,11 @@ author_actor = "author"
 roots = ["library"]
 checked_shelf = "PDF"
 
+[chats]
+prefix = "Book - "
+roles = ["Editor", "QA", "Production", "Fact-checker", "Managing Editor", "Systems"]
+talk_to_author = ["Editor", "QA", "Managing Editor"]
+
 [workflow]
 out_of_workflow = []
 
@@ -30,3 +35,9 @@ card_cross_audit = "warn"
 card_desk_audit = "warn"
 card_review = "warn"
 card_refresh = "report"
+start_recap = "warn"
+role_file_read = "warn"
+chat_prose_list = "warn"
+handoff_retire = "warn"
+duplicate_start = "refuse"
+stop_viewer_open = "warn"

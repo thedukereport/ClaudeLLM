@@ -78,6 +78,10 @@ THE GATES A VERSION PASSES ON THE WAY IN (`add_version`)
                       edits, with no Approve of his: a fourth goes to the Managing Editor instead. The author, in
                       the system this kit comes from, after a card took eighteen versions past his directive.
 
+    - role_file_read, start_recap  from a role chat (book.toml [chats]): its transcript shows a Read of its role file
+                      and the five-line start recap (`tools/role_read_gate.py`, `tools/start_recap.py`; Standing Rules
+                      §2.9). A session with no role in its title passes.
+
     Each starts at warn and goes to refuse on the author's ok to a sample.
 
     Two rules keep a card's place:
@@ -527,6 +531,21 @@ def _three_versions_gate(card_id: str, record: dict):
               "send the card to the Managing Editor (Handoffs/Managing Editor.md, Inbox) with what each version tried")
 
 
+def _role_chat_gates():
+    """THE ROLE CHAT HAS READ ITS RULES AND SAID WHAT IT IS DOING (Standing Rules §2.9): a card from a role chat
+    (titled "<prefix><Role> #n", book.toml [chats]) whose transcript shows no Read of its role file, or no five-line
+    start recap, is warned about or refused (book.toml [gates] role_file_read, start_recap). A session with no role in
+    its title, and every test, passes."""
+    import chats
+    import role_read_gate
+    import start_recap
+    try:
+        role_read_gate.check_role_file("cards.py")
+        start_recap.check("cards.py")
+    except chats.Refused as e:
+        raise Refused(str(e) + " Nothing written.")
+
+
 def add_version(card_id: str, record: dict, *, by: str, why: str, source: str = "") -> dict:
     """Put one card version in the store. THE ONE WAY A CARD GOES IN. Refuses, and writes nothing, when the chapter
     is out of the workflow, a REQUIRED field is empty, the record names another id, or the card is closed; then the
@@ -549,6 +568,7 @@ def add_version(card_id: str, record: dict, *, by: str, why: str, source: str = 
         raise Refused(f"{card_id} v{prev['_version']} is {now!r}; a closed card takes no new version. Open a new card "
                       f"id for the new fix; nothing written.")
     rec = {k: v for k, v in record.items() if k != "id" and not k.startswith("_")}
+    _role_chat_gates()
     _gates(card_id, rec, new=prev is None)
     _three_versions_gate(card_id, rec)
     behind = str(rec.get("queuedBehind") or "")

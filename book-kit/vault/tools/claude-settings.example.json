@@ -1,0 +1,20 @@
+{
+  "_comment": "The hooks the chat-respawn tools need. Merge the \"hooks\" block into your vault's .claude/settings.json (create it if there is none); Claude Code runs each command from the vault folder. Each hook reads book.toml [gates] for warn or refuse, and none blocks a call for a fault of its own. Standing Rules §2.7–§2.9.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__ccd_session__start_session|mcp__scheduled-tasks__create_scheduled_task|mcp__ccd_turn__wrap_up",
+        "hooks": [{"type": "command", "command": "python3 tools/start_gate.py"}]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|Bash",
+        "hooks": [{"type": "command", "command": "python3 tools/claude-hook-retire-gate.sh"}]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{"type": "command", "command": "python3 tools/claude-hook-recommends.sh"}]
+      }
+    ]
+  }
+}

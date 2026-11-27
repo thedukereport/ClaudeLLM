@@ -65,6 +65,11 @@ TOOLS_SAFE = [
     ("card-desk.py", ["--check"], False),
     ("lock.py", ["status"], False),
     ("uat.py", ["status"], False),
+    # the chat-respawn tools (Standing Rules §2.7–§2.9); their self-tests run in tests/respawn_test.py
+    ("chats.py", [], False),
+    ("app_sessions.py", [], False),
+    ("role_brief.py", ["Editor", "--no-rebuild"], False),
+    ("yr_sleep.py", ["--dry-run"], False),
 ]
 
 

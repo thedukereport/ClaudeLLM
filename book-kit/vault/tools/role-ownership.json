@@ -1,0 +1,13 @@
+{
+  "_comment": "One writer per file, machine-readable: the 'writes ONLY to' column of Methodology/Roles.md. tools/role_brief.py prints a role's line at session start. Patterns are vault-relative fnmatch globs. A write gate (a PreToolUse hook on Edit and Write that refuses a path another role owns) can read this file; the kit does not ship one, because each book splits its files differently: build it when your roles settle. Keep this file and Roles.md in step: a change to one is made in the other the same turn. Owner: Systems.",
+  "roles": {
+    "Fact-checker": ["Fact Check/*", "Fact Check/**/*", "Handoffs/Fact-checker.md"],
+    "Editor": ["Fact Check/Cards/*", "Fact Check/Ship Triage.md", "Handoffs/Editor.md", "Handoffs/editor-tools/**/*"],
+    "QA": ["Fact Check/QA/**/*", "Handoffs/QA.md"],
+    "Production": ["Chapters/*", "Appendices/*", "Book Structure.md", "Punch List.md", "Project State.md", "Fact Check/Locks.md", "Handoffs/Production.md"],
+    "Managing Editor": ["Fact Check/Watcher/**/*", "Fact Check/Directive Register.md", "Scratch Notes.md", "Handoffs/Managing Editor.md"],
+    "Systems": ["tools/*", "tests/*", "Skills/**/*", "Tools Index.md", "Methodology/Anomalies and Contingencies.md", "Handoffs/Systems.md", "Handoffs/respawn/*"]
+  },
+  "shared": ["Fact Check/Asks.md", "Fact Check/events/*", "Handoffs/*.md", "Methodology/*", "Handoffs/respawn/*"],
+  "_shared_note": "Handoffs/*.md is shared because any role appends an item to another role's ## Inbox; only the owning role rewrites the rest of its file. Methodology/ is shared because the author's words go into the rulebook in the turn they are spoken, whichever role hears them. Handoffs/respawn/ holds the start briefs and the record of starts that tools/handoff.py writes for any retiring chat."
+}

@@ -73,6 +73,32 @@ Each script in `tools/`, in its own words (its first docstring line), with who r
 | `prose.py` | records that the neurolinguistic-prose skill ran on a card's exact text, by which session and with what verdict, and lists the open cards without an audit by a second session | QA and Editor, on each other's cards (`--record-card`) |
 | `dashboard-sync.py` | builds the card desk's Asks and Sources views, writes the author's presses there back into `Fact Check/Asks.md` and the Back-fill Queue, and writes the Fact-checker's reading queue (`queue`) | Systems; Fact-checker (`queue`) |
 
+## Role chats: the start, the hand-off and the say road
+
+Standing Rules §2.7–§2.9. Each role chat is titled `<prefix><Role> #<n>` (`book.toml` `[chats]`); a chat with no role in its title is left alone by every tool here. The hooks go in `.claude/settings.json` as `claude-settings.example.json` shows.
+
+| Script | What it does | Run by |
+|---|---|---|
+| `chats.py` | what the respawn tools share: the role chats' titles, their transcripts, the gate modes | imported; run alone to see this session's role |
+| `role_brief.py` | the start brief a role chat reads first (FIRST ACT, how each role wakes, its files, its cards, its hand-off queue and Inbox, its Known Traps, its role file's headings); `--start-message --title` the first message of a new role chat, refused when that title is already held | each role chat at start; `handoff.py` |
+| `start_recap.py` | the five-line start recap: `say` checks and records it; `cards.py add` warns about or refuses a card from a role chat with none (`[gates] start_recap`) | each new role chat; `cards.py` |
+| `role_read_gate.py` | a role chat has read its role file whole before it writes a card (`[gates] role_file_read`); `check_prose_list()` for a tool that writes text approved in chat (`[gates] chat_prose_list`) | `cards.py`; your chat-apply tool |
+| `say.py` | the say road: a record a gate reads (a prose list, a note record, a quotation) passed through a command, so the transcript saves it whole | each role chat |
+| `handoff.py` | at a chat's first compression, the steps to start its own successor once: the successor's number, its brief, one start card, line 1, the retired title | the chat that compressed |
+| `app_sessions.py` | the role chats open in the Claude desktop app, and the start cards still waiting, from the app's own records | `handoff.py`, `start_gate.py`; run alone after an app update |
+| `start_gate.py` | the PreToolUse hook: no second start, scheduled start or ask for a successor whose number is held (`[gates] duplicate_start`) | Claude Code, before `start_session`, the scheduling tool and `wrap_up` |
+| `retire_gate.py` | a hand-off line 1 that retires a chat is refused before the chat's first compression (`[gates] handoff_retire`) | `claude-hook-retire-gate.sh` |
+| `claude-hook-retire-gate.sh` | the PreToolUse hook on Edit, Write and Bash that runs `retire_gate.py` | Claude Code |
+| `claude-hook-recommends.sh` | the Stop hook: `recommends.py`, `inbox_wake.py` and `viewer_open.py` on the turn's last message (`[gates] stop_viewer_open`) | Claude Code, at each turn's end |
+| `recommends.py` | a report that names a problem ends on a recommendation (warn only) | the Stop hook; any report |
+| `inbox_post.py` | append one item to a role's Inbox and print the message that wakes it | any role |
+| `inbox_wake.py` | warns at a turn's end when an Inbox item went to a role that wakes by message, and no message did | the Stop hook |
+| `viewer_open.py` | a file put to the author for an ok reaches the side viewer, or is sent with its full path as a link | the Stop hook |
+| `yr_sleep.py` | the You're Right Log grouped by fault, each group's check, and one Known Traps brief per role in `Methodology/Known Traps/` | `role_brief.py` at each start; Systems |
+| `role-wake.json` | how each role wakes: by message, or by a scheduled run | read by `role_brief.py`, `inbox_post.py`, `inbox_wake.py` |
+| `role-ownership.json` | `Methodology/Roles.md`'s "writes ONLY to" column, for scripts | read by `role_brief.py`; a write gate you build |
+| `claude-settings.example.json` | the hooks block for `.claude/settings.json` | you, once |
+
 ## Locks and output
 
 | Script | What it does | Run by |

@@ -1,0 +1,11 @@
+{
+  "_comment": "HOW EACH ROLE WAKES: the one list. A role chat acts only on a turn: the author's typing, a message from another session, or a scheduled run. A role marked \"message\" acts on an Inbox item only when a message wakes it; one marked \"scheduled\" has a run that reads its Inbox. tools/role_brief.py prints this list; tools/inbox_post.py and tools/inbox_wake.py read it. Change a role's line when a scheduled run starts or stops for it. Owner: Systems.",
+  "roles": {
+    "Editor":          {"wakes": "message", "note": ""},
+    "QA":              {"wakes": "message", "note": ""},
+    "Production":      {"wakes": "message", "note": ""},
+    "Fact-checker":    {"wakes": "message", "note": "the nightly agent, if you run one, reads only its own queue"},
+    "Managing Editor": {"wakes": "message", "note": "on the author's word or a role's message for it"},
+    "Systems":         {"wakes": "message", "note": ""}
+  }
+}

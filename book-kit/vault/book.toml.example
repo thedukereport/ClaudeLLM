@@ -62,6 +62,20 @@ card_cross_audit = "warn"   # at release: no prose audit of this text by a sessi
 card_desk_audit = "warn"    # at release: the card's page shows an asterisk, a role name, a path or a code
 card_review = "warn"        # at release: no fresh reviewer's PASS on this version (tools/review_pipeline.py)
 card_refresh = "report"     # "write": after an apply, refresh or send back the chapter's other cards
+start_recap = "warn"        # a card from a role chat whose transcript shows no five-line start recap (§2.9)
+role_file_read = "warn"     # a card from a role chat that has not read Methodology/Rules — <Role>.md (§2.9)
+chat_prose_list = "warn"    # text applied from chat with no twelve-principle prose list quoting each sentence
+handoff_retire = "warn"     # a hand-off line 1 that retires a chat with no compression in its transcript (§2.7)
+duplicate_start = "refuse"  # a start, scheduled start or ask for a successor whose number is already held (§2.8)
+stop_viewer_open = "warn"   # a file put to you for an ok that did not reach your side viewer (the Stop hook)
+
+[chats]
+# The role chats (Standing Rules §2.7–§2.9). Each role session is titled "<prefix><Role> #<n>", e.g.
+# "Book - Editor #3", the number counting up with each successor; " · retired" is added when it hands off.
+# The respawn tools learn a session's role from its title, and say nothing for a session with none.
+prefix = "Book - "
+roles = ["Editor", "QA", "Production", "Fact-checker", "Managing Editor", "Systems"]
+talk_to_author = ["Editor", "QA", "Managing Editor"]   # the roles whose files for your ok must reach your side viewer
 
 [workflow]
 # Chapters no tool, card or check may touch until you say so.

@@ -110,6 +110,7 @@ cat <<'EOF'
 *.sqlite3
 
 # Local safety copies and scratch. Version history does their job.
+Handoffs/respawn/start_cards.json
 *.bak
 *.bak-*
 _*

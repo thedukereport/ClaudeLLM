@@ -55,3 +55,6 @@ vlt-test*.tgz
 
 # The library index have.sh builds in each vault (the sample's included); each user builds their own.
 Library Index.json
+
+# The chat-respawn tools' read cache (tools/app_sessions.py); the record of starts beside it is kept
+book-kit/**/Handoffs/respawn/start_cards.json

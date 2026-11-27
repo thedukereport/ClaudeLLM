@@ -78,7 +78,7 @@ book-kit/
 2. Put your chapters in `Chapters/` as `Chapter 01 - Title.md`, `Chapter 02 - Title.md` and so on, with footnotes in Markdown (`[^slug]` in the text, `[^slug]: …` at the end of the chapter).
 3. Run `python3 tools/bookconfig.py` (it prints what it found), then `python3 tools/blockid.py --write` (block ids on each paragraph and note), then `python3 tools/smoke-test.sh`.
 4. Start the card desk: `python3 tools/card-desk.py`, and open http://127.0.0.1:8766. It is the one place you rule. `python3 tools/card-desk.py --check` draws every page once and says how many cards are in each lane.
-5. Open one Claude Code session per role in the vault folder, each started with its **Start** prompt from `Chat Prompts.md`. When a session compresses, use its **Recover** prompt; when it goes wrong, **Close** it and open a new one ([`how-to/07`](./how-to/07%20When%20a%20chat%20gets%20long%20or%20compresses.md)).
+5. Open one Claude Code session per role in the vault folder, titled `Book - <Role> #1`, each started with the first message `python3 tools/role_brief.py <Role> --start-message` prints, and put the hooks of `tools/claude-settings.example.json` in `.claude/settings.json`. At its first compression a chat starts its own successor by one start card you click (`tools/handoff.py`); when it goes wrong, **Close** it and open a new one ([`how-to/07`](./how-to/07%20When%20a%20chat%20gets%20long%20or%20compresses.md)).
 6. Practise first on a copy of the sample. From the `book-kit` folder: `cp -r sample /tmp/practice`, then `BOOK_VAULT=/tmp/practice python3 vault/tools/check-read.sh`. The guides in [`how-to/`](./how-to/) walk through each planted fault.
 
 ## The rules travel with the tools
@@ -97,6 +97,8 @@ The rulebook in `vault/Methodology/` comes from the original author's working ru
 - **Three tries, then a person.** After three versions since your directive and none approved, the card stops and goes to the Managing Editor, and you see it under Questions for you.
 - **Your Approve rules on the ideas.** Each approved card is still fact-checked and language-checked before it goes in.
 - **A sample before any bulk write.** Each card gate starts at "warn" and goes to "refuse" in `book.toml` `[gates]` after you have seen what it catches.
+- **A chat hands off at its first compression, and starts its own successor once.** Each role chat says what it is doing in five lines before it works; at its first compression it writes its hand-off and puts up one start card for its successor, and a second start of the same successor is refused. You never check the sidebar for duplicates (`tools/handoff.py`, `tools/start_gate.py`, `tools/start_recap.py`).
+- **Your catches become tests.** Each "you're right" goes into `Methodology/You're Right Log.md`; `tools/yr_sleep.py` groups the catches by fault and gives each role's next chat its Known Traps at the start.
 
 ## Credit and license
 

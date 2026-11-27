@@ -2,6 +2,8 @@
 
 Three prompts per chat: **Start** (the first message of a new chat), **Recover** (after it compacts), **Close** (when you want it to stop cleanly). Copy the block whole.
 
+**With the respawn tools** (Standing Rules §2.7–§2.9, `tools/claude-settings.example.json` for the hooks): name each chat `Book - <Role> #<n>` (the prefix is `book.toml` `[chats] prefix`). A new role chat's first message comes from `python3 tools/role_brief.py <Role> --start-message --task "<task>" --title "Book - <Role> #<n>"`, which holds the Start steps and adds the five-line start recap; the **Start** blocks below are its short form. At a chat's first compression it hands off in place of **Recover**: it does so itself, or you paste **Hand off** below. **Recover** stays for a vault without the respawn tools.
+
 **Before first use:** replace `<VAULT>` everywhere in this file with the full path to your vault folder (for example `/Users/you/Documents/My Book Vault`). Start the card desk once (`python3 tools/card-desk.py`) and keep http://127.0.0.1:8766 open in your browser: it is where you rule. Use your editor's Find and Replace. Full paths let a new chat open each file on the first try.
 
 **Models:** the author this kit comes from used the strongest model available for the Editor and the Fact-checker, a strong model for the Managing Editor and Systems, and a faster model for Production. Pick from what your plan offers.
@@ -92,6 +94,12 @@ You are Systems. Re-read <VAULT>/Methodology/Standing Rules.md, <VAULT>/Methodol
 
 ---
 
+## Hand off (any role chat, at its first compression)
+
+```
+You have compressed. Finish the card in hand. Write your own part of your hand-off file, with its next item. Then run python3 <VAULT>/tools/handoff.py "<Role>" and make each call it prints, in order: one start card for your successor, line 1 of your hand-off file, your new title "… · retired", unpin. Start nothing it does not print.
+```
+
 ## Close (any chat)
 
 ```
@@ -104,4 +112,4 @@ Stop where you are. Write your hand-off file now: what you finished, what is hal
 - It forgets a ruling you gave.
 - It compacts again within minutes.
 
-Then: send **Close**, rename the chat "... - Retired", open a new chat with **Start**.
+Then: send **Close**, rename the chat "Book - <Role> #<n> · retired", and start its successor with **Hand off** (the chat's own start card, `tools/handoff.py`), or open a new chat titled "Book - <Role> #<n+1>" with the brief from `python3 tools/role_brief.py <Role> --start-message --title "Book - <Role> #<n+1>"`.
